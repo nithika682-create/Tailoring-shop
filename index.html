@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stitch &amp; Style – Tailoring Shop Management System</title>
+<meta name="claude:search" content="Tailoring shop management web app with modules for customers, body measurements, orders, stitching progress and delivery. Add, edit and delete records, track order status from cutting to delivery and see revenue on a dashboard. Looks like a clean admin panel with a sidebar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#241f1a;--mut:#6f665c;--line:#e4ddd2;--pri:#7a2e3b;--pri2:#5c1f2b;--ok:#2f7d4f;--warn:#b7791f;--blue:#2b6cb0;--side:#2a1d20;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171316;--card:#231d21;--ink:#f1ebe4;--mut:#a89d92;--line:#3a3036;--pri:#c0566a;--pri2:#a8445a;--side:#100c0e}}
+:root[data-theme="dark"]{--bg:#171316;--card:#231d21;--ink:#f1ebe4;--mut:#a89d92;--line:#3a3036;--pri:#c0566a;--pri2:#a8445a;--side:#100c0e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+aside{width:230px;background:var(--side);color:#eadfd6;padding:20px 14px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:21px;padding:4px 10px 18px;border-bottom:1px solid #ffffff22;margin-bottom:14px}.logo small{display:block;font:11px "Segoe UI",sans-serif;letter-spacing:2px;color:#c9a9a0;margin-top:3px}
+nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:8px;color:inherit;text-decoration:none;cursor:pointer;margin-bottom:3px;font-size:14.5px}
+nav a:hover{background:#ffffff14}nav a.on{background:var(--pri);color:#fff}
+main{flex:1;padding:26px 30px;min-width:0}
+h1{font-family:Georgia,serif;font-weight:600;margin:0 0 4px;font-size:27px}.sub{color:var(--mut);margin:0 0 20px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;border-left:4px solid var(--pri)}
+.stat b{display:block;font-size:26px;margin-top:4px}.stat span{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:16px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:hover td{background:#7a2e3b0a}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}.btn:hover{background:var(--pri2)}
+.btn.s{padding:5px 10px;font-size:12.5px}.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.d{background:#b83232}.btn.ok{background:var(--ok)}
+.badge{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;display:inline-block}
+.Pending{background:#8a8178}.Cutting{background:var(--warn)}.Stitching{background:var(--blue)}.Finishing{background:#6b46c1}.Ready{background:var(--ok)}.Delivered{background:#1f5f3c}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.bar input{max-width:300px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.on{display:flex}
+.box{background:var(--card);border-radius:14px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.box h3{margin:0 0 14px;font-family:Georgia,serif;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid label{font-size:12.5px;color:var(--mut);font-weight:600;display:block}.grid label input,.grid label select{margin-top:4px;font-weight:400;color:var(--ink)}
+.full{grid-column:1/-1}.act{display:flex;gap:6px}.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.pipe{display:flex;gap:4px;margin-top:6px}.pipe i{height:6px;flex:1;border-radius:3px;background:var(--line)}.pipe i.f{background:var(--pri)}
+.empty{text-align:center;color:var(--mut);padding:26px}
+#toast{position:fixed;bottom:22px;right:22px;background:var(--ok);color:#fff;padding:11px 18px;border-radius:9px;display:none;z-index:99}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;height:auto;position:static;padding:10px}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap}.logo{border:0;padding:4px 8px 8px}main{padding:18px 14px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+<div class="logo">Stitch &amp; Style<small>TAILORING SHOP</small></div>
+<nav id="nav"></nav>
+</aside>
+<main id="main"></main>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<div id="toast"></div>
+<script>
+const KEY="tailor_v1",STAGES=["Pending","Cutting","Stitching","Finishing","Ready"];
+const NAV=[["dash","▦","Dashboard"],["cust","☺","Customers"],["meas","✂","Measurements"],["ord","☰","Orders"],["stit","⚙","Stitching"],["del","✈","Delivery"]];
+const today=(d=0)=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+const seed=()=>({seq:100,
+customers:[{id:1,name:"Ananya Sharma",phone:"9876543210",email:"ananya@mail.com",address:"12, MG Road, Chennai"},{id:2,name:"Rahul Verma",phone:"9822001144",email:"rahul.v@mail.com",address:"45, Anna Nagar, Chennai"},{id:3,name:"Priya Nair",phone:"9811223344",email:"priya.n@mail.com",address:"7, Gandhi St, Coimbatore"},{id:4,name:"Karthik Raja",phone:"9790055667",email:"karthik@mail.com",address:"88, Race Course, Coimbatore"}],
+measurements:[{id:1,cid:1,chest:34,waist:28,hip:36,shoulder:14,sleeve:22,length:40,neck:13,inseam:30},{id:2,cid:2,chest:40,waist:34,hip:39,shoulder:17,sleeve:25,length:29,neck:15.5,inseam:32},{id:3,cid:3,chest:36,waist:30,hip:38,shoulder:15,sleeve:23,length:42,neck:13.5,inseam:31}],
+orders:[{id:1,cid:1,item:"Salwar Suit",fabric:"Cotton",qty:2,price:2400,advance:1000,due:today(4),date:today(-5),status:"Stitching"},{id:2,cid:2,item:"Formal Shirt",fabric:"Linen",qty:3,price:2700,advance:1500,due:today(2),date:today(-6),status:"Ready"},{id:3,cid:3,item:"Blouse",fabric:"Silk",qty:1,price:900,advance:300,due:today(7),date:today(-1),status:"Pending"},{id:4,cid:4,item:"Trousers",fabric:"Wool Blend",qty:2,price:2200,advance:1000,due:today(-1),date:today(-9),status:"Delivered"}],
+stitching:[{id:1,oid:1,tailor:"Murugan",stage:"Stitching",started:today(-3),notes:"Piping on neck"},{id:2,oid:2,tailor:"Selvam",stage:"Ready",started:today(-5),notes:""},{id:3,oid:3,tailor:"Murugan",stage:"Pending",started:"",notes:"Lining required"},{id:4,oid:4,tailor:"Selvam",stage:"Ready",started:today(-8),notes:""}],
+deliveries:[{id:1,oid:4,date:today(-1),collected:1200,mode:"Cash"}]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db)db=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const $=s=>document.querySelector(s),nid=()=>++db.seq;
+const cn=id=>(db.customers.find(c=>c.id==id)||{}).name||"—",money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const ord=id=>db.orders.find(o=>o.id==id),tot=o=>o.qty*o.price,bal=o=>tot(o)-o.advance;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",1800)}
+let page=(location.hash||"#dash").slice(1),q="";
+const hdr=(t,s,btn)=>`<div class="top"><div><h1>${t}</h1><p class="sub">${s}</p></div>${btn||""}</div>`;
+const tbl=(h,rows)=>`<div class="card"><div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows||`<tr><td class="empty" colspan="${h.length}">No records found</td></tr>`}</table></div></div>`;
+const search=ph=>`<div class="bar"><input id="q" placeholder="${ph}" value="${esc(q)}" oninput="q=this.value;render(true)"></div>`;
+const hit=(...v)=>!q||v.join(" ").toLowerCase().includes(q.toLowerCase());
+const acts=(t,id)=>`<div class="act"><button class="btn s g" onclick="form('${t}',${id})">Edit</button><button class="btn s d" onclick="del('${t}',${id})">Delete</button></div>`;
+const views={
+dash(){const o=db.orders,rev=db.deliveries.reduce((a,d)=>a+d.collected,0)+o.filter(x=>x.status!="Delivered").reduce((a,x)=>a+x.advance,0);
+return hdr("Dashboard","Overview of today’s shop activity")+`<div class="stats">
+<div class="stat"><span>Total Customers</span><b>${db.customers.length}</b></div>
+<div class="stat"><span>Active Orders</span><b>${o.filter(x=>x.status!="Delivered").length}</b></div>
+<div class="stat"><span>In Stitching</span><b>${db.stitching.filter(s=>["Cutting","Stitching","Finishing"].includes(s.stage)).length}</b></div>
+<div class="stat"><span>Ready for Delivery</span><b>${o.filter(x=>x.status=="Ready").length}</b></div>
+<div class="stat"><span>Revenue Collected</span><b>${money(rev)}</b></div></div>`+
+`<div class="card"><h3>Recent Orders</h3><div class="tw"><table><tr><th>Order</th><th>Customer</th><th>Item</th><th>Due</th><th>Total</th><th>Status</th></tr>${[...o].reverse().slice(0,6).map(x=>`<tr><td>#${x.id}</td><td>${esc(cn(x.cid))}</td><td>${esc(x.item)} ×${x.qty}</td><td>${x.due}</td><td>${money(tot(x))}</td><td><span class="badge ${x.status}">${x.status}</span></td></tr>`).join("")}</table></div></div>`},
+cust(){return hdr("Customers","Register and manage customer details",`<button class="btn" onclick="form('customers')">+ Add Customer</button>`)+search("Search name, phone…")+
+tbl(["ID","Name","Phone","Email","Address","Orders",""],db.customers.filter(c=>hit(c.name,c.phone,c.email)).map(c=>`<tr><td>${c.id}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${esc(c.address)}</td><td>${db.orders.filter(o=>o.cid==c.id).length}</td><td>${acts("customers",c.id)}</td></tr>`).join(""))},
+meas(){return hdr("Measurements","Body measurements in inches, stored per customer",`<button class="btn" onclick="form('measurements')">+ Add Measurement</button>`)+search("Search customer…")+
+tbl(["Customer","Chest","Waist","Hip","Shoulder","Sleeve","Length","Neck","Inseam",""],db.measurements.filter(m=>hit(cn(m.cid))).map(m=>`<tr><td><b>${esc(cn(m.cid))}</b></td><td>${m.chest}</td><td>${m.waist}</td><td>${m.hip}</td><td>${m.shoulder}</td><td>${m.sleeve}</td><td>${m.length}</td><td>${m.neck}</td><td>${m.inseam}</td><td>${acts("measurements",m.id)}</td></tr>`).join(""))},
+ord(){return hdr("Orders","Take new stitching orders and track payments",`<button class="btn" onclick="form('orders')">+ New Order</button>`)+search("Search customer or item…")+
+tbl(["#","Customer","Item","Fabric","Qty","Total","Advance","Balance","Due","Status",""],db.orders.filter(o=>hit(cn(o.cid),o.item)).map(o=>`<tr><td>${o.id}</td><td>${esc(cn(o.cid))}</td><td>${esc(o.item)}</td><td>${esc(o.fabric)}</td><td>${o.qty}</td><td>${money(tot(o))}</td><td>${money(o.advance)}</td><td>${money(bal(o))}</td><td>${o.due}</td><td><span class="badge ${o.status}">${o.status}</span></td><td>${acts("orders",o.id)}</td></tr>`).join(""))},
+stit(){return hdr("Stitching","Assign tailors and move each order through the workshop stages")+
+tbl(["Order","Customer","Item","Tailor","Progress","Stage","Notes",""],db.stitching.filter(s=>ord(s.oid)&&ord(s.oid).status!="Delivered").map(s=>{const o=ord(s.oid),i=STAGES.indexOf(s.stage);return `<tr><td>#${o.id}</td><td>${esc(cn(o.cid))}</td><td>${esc(o.item)}</td><td>${esc(s.tailor)}</td><td style="min-width:130px"><div class="pipe">${STAGES.map((_,k)=>`<i class="${k<=i&&i>0?"f":""}"></i>`).join("")}</div></td><td><span class="badge ${s.stage}">${s.stage}</span></td><td>${esc(s.notes)}</td><td><div class="act">${i<4?`<button class="btn s" onclick="adv(${s.id})">Next → ${STAGES[i+1]}</button>`:""}<button class="btn s g" onclick="form('stitching',${s.id})">Edit</button></div></td></tr>`}).join(""))},
+del(){const rd=db.orders.filter(o=>o.status=="Ready");
+return hdr("Delivery","Hand over finished garments and collect the balance")+`<div class="card"><h3>Ready for Delivery</h3><div class="tw"><table><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Item</th><th>Balance Due</th><th></th></tr>${rd.map(o=>`<tr><td>#${o.id}</td><td>${esc(cn(o.cid))}</td><td>${esc((db.customers.find(c=>c.id==o.cid)||{}).phone)}</td><td>${esc(o.item)} ×${o.qty}</td><td><b>${money(bal(o))}</b></td><td><button class="btn s ok" onclick="deliver(${o.id})">Deliver &amp; Collect</button></td></tr>`).join("")||`<tr><td class="empty" colspan="6">No orders ready right now</td></tr>`}</table></div></div>
+<div class="card"><h3>Delivery History</h3><div class="tw"><table><tr><th>ID</th><th>Order</th><th>Customer</th><th>Date</th><th>Collected</th><th>Mode</th></tr>${db.deliveries.map(d=>`<tr><td>${d.id}</td><td>#${d.oid}</td><td>${esc(ord(d.oid)?cn(ord(d.oid).cid):"—")}</td><td>${d.date}</td><td>${money(d.collected)}</td><td>${d.mode}</td></tr>`).join("")||`<tr><td class="empty" colspan="6">No deliveries yet</td></tr>`}</table></div></div>`}};
+const cOpts=()=>db.customers.map(c=>[c.id,c.name]);
+const FORMS={
+customers:{t:"Customer",f:[["name","Full Name","text",1],["phone","Phone (10 digits)","tel"],["email","Email","email"],["address","Address","text",1]]},
+measurements:{t:"Measurement",f:[["cid","Customer","sel"],["chest","Chest","number"],["waist","Waist","number"],["hip","Hip","number"],["shoulder","Shoulder","number"],["sleeve","Sleeve","number"],["length","Length","number"],["neck","Neck","number"],["inseam","Inseam","number"]]},
+orders:{t:"Order",f:[["cid","Customer","sel"],["item","Garment","gar"],["fabric","Fabric","text"],["qty","Quantity","number"],["price","Price per piece (₹)","number"],["advance","Advance Paid (₹)","number"],["due","Due Date","date"]]},
+stitching:{t:"Stitching Job",f:[["tailor","Tailor","tl"],["stage","Stage","stg"],["notes","Notes","text",1]]}};
+const GAR=["Shirt","Formal Shirt","Trousers","Suit (2-piece)","Blazer","Salwar Suit","Blouse","Kurta","Lehenga","Alteration"],TL=["Murugan","Selvam","Raju","Lakshmi"];
+function form(t,id){const F=FORMS[t],r=id?db[t].find(x=>x.id==id):{},opts={sel:cOpts(),gar:GAR.map(x=>[x,x]),tl:TL.map(x=>[x,x]),stg:STAGES.map(x=>[x,x])};
+$("#box").innerHTML=`<h3>${id?"Edit":"Add"} ${F.t}</h3><div class="grid">${F.f.map(([k,l,ty,w])=>{let v=r[k]??"";const inp=opts[ty]?`<select name="${k}">${opts[ty].map(([a,b])=>`<option value="${esc(a)}" ${a==v?"selected":""}>${esc(b)}</option>`).join("")}</select>`:`<input name="${k}" type="${ty}" ${ty=="number"?'step="any" min="0"':""} value="${esc(v)}">`;return `<label class="${w?"full":""}">${l}${inp}</label>`}).join("")}</div><div class="row"><button class="btn g" onclick="closeM()">Cancel</button><button class="btn" onclick="saveF('${t}',${id||0})">Save</button></div>`;$("#modal").classList.add("on")}
+const closeM=()=>$("#modal").classList.remove("on");
+function saveF(t,id){const v={};let bad=0;document.querySelectorAll("#box [name]").forEach(e=>{v[e.name]=e.type=="number"?parseFloat(e.value):e.value;if(e.value===""||(e.type=="number"&&isNaN(v[e.name]))){if(!(t=="customers"&&e.name=="email"))bad=1}});
+if(bad)return alert("Please fill in all fields.");
+if(t=="customers"&&!/^\d{10}$/.test(v.phone))return alert("Phone must be 10 digits.");
+if(t=="orders"&&v.advance>v.qty*v.price)return alert("Advance cannot exceed the total amount.");
+if(["cid"].some(k=>k in v))v.cid=+v.cid;
+if(id)Object.assign(db[t].find(x=>x.id==id),v);else{const n={id:nid(),...v};
+if(t=="orders"){n.status="Pending";n.date=today();db.stitching.push({id:nid(),oid:n.id,tailor:TL[n.id%TL.length],stage:"Pending",started:"",notes:""})}db[t].push(n)}
+if(t=="stitching"){const s=db.stitching.find(x=>x.id==id);syncOrd(s)}save();closeM();render();toast("Saved successfully")}
+function syncOrd(s){const o=ord(s.oid);if(o&&o.status!="Delivered")o.status=s.stage;if(s.stage!="Pending"&&!s.started)s.started=today()}
+function adv(id){const s=db.stitching.find(x=>x.id==id);s.stage=STAGES[STAGES.indexOf(s.stage)+1];syncOrd(s);save();render();toast("Moved to "+s.stage)}
+function deliver(id){const o=ord(id);if(!confirm("Collect "+money(bal(o))+" and mark order #"+id+" delivered?"))return;o.status="Delivered";db.deliveries.push({id:nid(),oid:id,date:today(),collected:bal(o),mode:"Cash"});save();render();toast("Order delivered")}
+function del(t,id){if(!confirm("Delete this record?"))return;db[t]=db[t].filter(x=>x.id!=id);
+if(t=="customers"){const ids=db.orders.filter(o=>o.cid==id).map(o=>o.id);db.orders=db.orders.filter(o=>o.cid!=id);db.stitching=db.stitching.filter(s=>!ids.includes(s.oid));db.deliveries=db.deliveries.filter(d=>!ids.includes(d.oid));db.measurements=db.measurements.filter(m=>m.cid!=id)}
+if(t=="orders"){db.stitching=db.stitching.filter(s=>s.oid!=id);db.deliveries=db.deliveries.filter(d=>d.oid!=id)}save();render();toast("Deleted")}
+function render(keep){$("#nav").innerHTML=NAV.map(([k,i,l])=>`<a class="${k==page?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</a>`).join("");
+const fq=keep&&$("#q");$("#main").innerHTML=views[page]();if(fq){const e=$("#q");e.focus();e.setSelectionRange(q.length,q.length)}}
+function go(p){page=p;q="";location.hash=p;render()}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(views[h]&&h!=page){page=h;q="";render()}});
+if(!views[page])page="dash";render();
+</script>
+</body>
+</html>
